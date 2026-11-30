@@ -37,7 +37,7 @@ Maximum bipartite matching means selecting the largest possible number of left-r
 
 ### Kuhn's algorithm
 
-O(V*E) time complexity, where V is the number of vertices and E is the number of edges in the bipartite graph. This can be really bade for a dense graph.
+O(V*E) time complexity, where V is the number of vertices and E is the number of edges in the bipartite graph. This can be really bad for a dense graph.
 
 ```cpp
 vector<bool> visited;

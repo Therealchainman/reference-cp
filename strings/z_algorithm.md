@@ -47,14 +47,15 @@ def z_algorithm(s: str) -> list[int]:
 This is not battle tested very much
 
 ```cpp
-vector<int> z_algorithm(const string& s) {
-    int n = s.length();
+template <typename T>
+vector<int> z_algorithm(const T& s) {
+    int n = s.size();
     vector<int> z(n, 0);
     int left = 0, right = 0;
     for (int i = 1; i < n; ++i) {
         if (i > right) {
             left = right = i;
-            while (right < n && s[right-left] == s[right]) {
+            while (right < n && s[right - left] == s[right]) {
                 right++;
             }
             z[i] = right - left;
@@ -65,7 +66,7 @@ vector<int> z_algorithm(const string& s) {
                 z[i] = z[k];
             } else {
                 left = i;
-                while (right < n && s[right-left] == s[right]) {
+                while (right < n && s[right - left] == s[right]) {
                     right++;
                 }
                 z[i] = right - left;
@@ -73,6 +74,7 @@ vector<int> z_algorithm(const string& s) {
             }
         }
     }
+
     return z;
 }
 ```
