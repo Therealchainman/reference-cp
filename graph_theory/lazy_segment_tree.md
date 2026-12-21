@@ -318,6 +318,10 @@ struct LazySegmentTree {
             arr[i] = config.merge(arr[2 * i + 1], arr[2 * i + 2]);
         }
     }
+    
+    const Node& all_query() const {
+        return arr[0];
+    }
 
     bool is_leaf(int segment_right_bound, int segment_left_bound) {
         return segment_right_bound - segment_left_bound == 1;
