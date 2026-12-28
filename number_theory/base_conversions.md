@@ -17,8 +17,8 @@ converting the base with long division method.  You keep dividing by b and getti
 ```cpp
 vector<int> convertBase(const string &num, int b) {
     vector<int> ans;
-    string quotient = "0", prevQuotient = num;
-    while (quotient != "0") {
+    string quotient, prevQuotient = num;
+    while (true) {
         int rem = 0;
         quotient = "0";
         for (char ch : prevQuotient) {
@@ -34,6 +34,25 @@ vector<int> convertBase(const string &num, int b) {
     }
     reverse(ans.begin(), ans.end());
     return ans;
+}
+```
+
+## Converting an integer to a base b string
+
+When the number fits in `int64_t`, you can skip the string long division and use `%` and `/` directly. Each coefficient is mapped to its character through `digits`, so the result is a readable string instead of a vector of coefficients. The `do ... while` loop makes `n = 0` produce `"0"`. Extend `digits` to support larger bases (for example `"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"` for up to base 36).
+
+```cpp
+string to_base(int64_t n, int base = 11) {
+    const string digits = "0123456789A";
+    string res;
+
+    do {
+        res += digits[n % base];
+        n /= base;
+    } while (n > 0);
+
+    reverse(res.begin(), res.end());
+    return res;
 }
 ```
 
